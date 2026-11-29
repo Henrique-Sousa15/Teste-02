@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elisousa Perfumaria - Catálogo Digital</title>
+    <link rel="stylesheet" href="visual.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌸 Elisousa Perfumaria</div>
+        <nav>
+            <button onclick="mudarPagina('inicio')" id="nav-inicio" class="active">🏠 Início</button>
+            <button onclick="mudarPagina('cardapio')" id="nav-cardapio">🛍️ Catálogo</button>
+            <button onclick="mudarPagina('favoritos')" id="nav-favoritos">❤️ Favoritos (<span id="count-fav">0</span>)</button>
+            <button onclick="mudarPagina('carrinho')" id="nav-carrinho">🛒 Carrinho (<span id="count-cart">0</span>)</button>
+            <button onclick="mudarPagina('entrega')" id="nav-entrega">🛵 Pedido</button>
+        </nav>
+    </header>
+
+    <!-- 1. PÁGINA INICIAL -->
+    <section id="inicio" class="page active">
+        <div class="hero">
+            <h1>Bem-vindo à Elisousa Perfumaria ✨</h1>
+            <p>As melhores fragrâncias, hidratantes e cosméticos selecionados especialmente para realçar a sua essência.</p>
+            <button class="btn-cta" onclick="mudarPagina('cardapio')">Ver Catálogo de Produtos</button>
+
+            <div class="social-links">
+                <a href="https://wa.me" target="_blank" class="social-btn bg-whats">📱 WhatsApp: (86) 99824-0309</a>
+                <a href="https://instagram.com" target="_blank" class="social-btn bg-insta">📸 @elisousaperfumaria</a>
+                <a href="https://facebook.com" target="_blank" class="social-btn bg-face">📘 Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. CARDÁPIO / CATÁLOGO -->
+    <section id="cardapio" class="page">
+        <h2>Nosso Catálogo 🌸</h2>
+        <p>Escolha seus produtos favoritos e adicione ao carrinho.</p>
+        <div class="grid-produtos" id="lista-produtos"></div>
+    </section>
+
+    <!-- 3. FAVORITOS -->
+    <section id="favoritos" class="page">
+        <h2>Meus Favoritos ❤️</h2>
+        <div class="grid-produtos" id="lista-favoritos"></div>
+    </section>
+
+    <!-- 4. CARRINHO -->
+    <section id="carrinho" class="page">
+        <h2>Seu Carrinho 🛒</h2>
+        <div class="cart-box">
+            <div id="itens-carrinho"></div>
+            <div class="cart-total">Total: R$ <span id="valor-total">0,00</span></div>
+            
+            <div class="form-cliente">
+                <input type="text" id="cliente-nome" placeholder="Seu Nome Completo" required>
+                <input type="text" id="cliente-endereco" placeholder="Endereço de Entrega (Rua, Número, Bairro)" required>
+            </div>
+
+            <button class="btn-whats" onclick="finalizarPedido()">
+                📲 Enviar Pedido pelo WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. CONFIRMAÇÃO E ENTREGA -->
+    <section id="entrega" class="page">
+        <div class="status-box" id="status-conteudo">
+            <h2>Acompanhamento do Pedido 📦</h2>
+            <p>Você ainda não realizou nenhum pedido nesta sessão.</p>
+            <br>
+            <button class="btn-cta" onclick="mudarPagina('cardapio')">Ir às Compras</button>
+        </div>
+    </section>
+
+    <footer>
+        Elisousa Perfumaria &copy; 2026 - Todos os direitos reservados.
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
